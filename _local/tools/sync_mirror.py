@@ -45,7 +45,7 @@ def build(out: Path) -> None:
         src, dst = SITE / src_rel, out / dst_rel
         if src.is_dir():
             shutil.copytree(src, dst, dirs_exist_ok=True,
-                            ignore=shutil.ignore_patterns("CLAUDE.md", "*.py"))
+                            ignore=shutil.ignore_patterns("CLAUDE.md", "AGENTS.md", "*.py"))
         else:
             shutil.copy2(src, dst)
     (out / ".nojekyll").touch()

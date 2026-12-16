@@ -23,5 +23,5 @@ Flushing, Seed Bomb, Harlem Lane Activation, East Harlem Polder. Add `<span clas
 - Masonry: `columns: 2; gap: 8px` on `.gallery`; `width: 100%; margin-bottom: 8px` on imgs
 - Lightbox: `<script src="/assets/js/lightbox.js"></script>` before `</body>` — auto-applies to all imgs in `#site-main`
 - Video: `<video autoplay loop muted playsinline style="width:100%;display:block;">` — encode animations as MP4
-- Images: follow the image standard in the root `CLAUDE.md`. The encoder keeps alpha, so a cutout that overlaps the content above it (Seed Bomb's `flowercolalge_bottom.avif`) stays transparent.
+- Images: follow the image standard in the root `AGENTS.md`. The encoder keeps alpha, so a cutout that overlaps the content above it (Seed Bomb's `flowercolalge_bottom.avif`) stays transparent.
 - Zoom crop on thumbnails/heroes: wrap img in `<div style="overflow:hidden;aspect-ratio:...">` and apply `transform:scale()` + `transform-origin` + `object-position` on the img inside. Use when default crop shows wrong part of a portrait image.

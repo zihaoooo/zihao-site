@@ -59,4 +59,4 @@ WF pages are hand-authored HTML only — the old per-workflow `.md` sources were
   positions. Video sources and YouTube text live in `landscape-courses/laar61400/workflows/<slug>/`.
 - Example images (see WF05): collapsible `<details class="wf-examples">` "Hint" card + a
   click-to-enlarge lightbox (markup + inline script at end of page; styles in `workflow-shared.css`).
-  Images live in `assets/img/WF05/` and follow the image standard in the root `CLAUDE.md`.
+  Images live in `assets/img/WF05/` and follow the image standard in the root `AGENTS.md`.

@@ -50,11 +50,11 @@ change, apply by `op`:
   cleanly, add an inline `style` to that element instead.
 - **`addImg`** — insert `<figure><img src="…" alt="…"></figure>` into slide N (end of slide, or end
   of its last `.row`). The `src` the user gave is provisional: encode the real image per the image standard in
-  `CLAUDE.md` (`_local/tools/encode_images.py dir`), place it under the lecture's assets, and use that
+  `AGENTS.md` (`_local/tools/encode_images.py dir`), place it under the lecture's assets, and use that
   final path.
 - **`delImg`** — remove the `<figure>` whose `<img src>` matches `src` on slide N.
 
-After applying: summarize what changed per slide. Commit and push per `CLAUDE.md` § Way of working. Offer to re-launch so they can eyeball the result.
+After applying: summarize what changed per slide. Commit and push per `AGENTS.md` § Way of working. Offer to re-launch so they can eyeball the result.
 
 ## Notes
 - The `auto`/`hero`/`auto-rows` image slides are positioned by `layoutAuto()` — there are no `box`

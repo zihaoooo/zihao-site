@@ -32,7 +32,7 @@ General rules are in `~/.claude/CLAUDE.md`. Here:
 - assets/cv/Zihao_Zhang_CV.pdf — public CV download (`/cv` skill).
 - teaching/index.html — course cards linking to each course's repo in the `landscape-courses`
   GitHub org (Pages at landscape-courses.github.io/<course>/). teaching/laar61400/ is the last
-  course hosted here, until Fall 2026 ends; its rules are in its own CLAUDE.md.
+  course hosted here, until Fall 2026 ends; its rules are in its own AGENTS.md.
 - talks/ — research talk deck modules + gallery, authored here directly; source PPTX/PDF live in Dropbox `/Zihao Zhang/03_Lectures`.
 - tasks/ — one markdown ticket per piece of open work, any size, with Status and Done when.
   Move a finished ticket to tasks/done/.
