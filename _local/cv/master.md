@@ -404,6 +404,12 @@ Regular manuscript and abstract reviewer (2018–present):
 | 2022 | Capstone advisor (computer vision / streetscape evaluation). Students: Nicholas Karkut, Alexey Kiriluk (CS) |
 | 2021 | Capstone mentor (CSc 59866/7 — "Outreach3D" community website). Students: Siddharth Rane, Akash Ahuja, Jennifer Caceres (CS) |
 
+### Doctoral Advising — External
+
+| Year | Entry |
+|------|-------|
+| 2024–present | External reader, PhD candidate Clara da Costa (Landscape Architecture, University of Sheffield, UK; supervisor David Buck) — AI and landscape representation |
+
 ### Student Mentoring — University of Virginia
 
 | Year | Entry |

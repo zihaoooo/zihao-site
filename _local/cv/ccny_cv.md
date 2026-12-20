@@ -615,6 +615,11 @@ Amount: $4,000
 | 2022 | Capstone advisor (computer vision / streetscape evaluation). Students: Nicholas Karkut, Alexey Kiriluk (CS) |
 | 2021 | Capstone mentor, "Outreach3D" community website (CSc 59866/7). Students: Siddharth Rane, Akash Ahuja, Jennifer Caceres (CS) |
 
+## Doctoral Advising Outside CUNY
+
+| 2024–present | External reader for PhD candidate Clara da Costa (Landscape Architecture, University of Sheffield, UK) — AI and landscape representation |
+|---|---|
+
 ## Student Development Activities
 
 | 2017–2020 | USOAR Doctoral Graduate Mentor, University of Virginia. Mentee: Gabriel I. Castro-Andrade (BS Arch '21, UVA; MArch '24, MIT) |

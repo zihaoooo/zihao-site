@@ -299,8 +299,9 @@ Manuscript, abstract, and book proposal reviewer, 2018–present: *Landscape Arc
 
 ## ADVISING AND MENTORING
 
-| 2024–present | PhD mentor, Gong Qi Chen (Computer Science, CUNY Graduate Center), computer vision and the urban environment |
+| 2024–present | External reader, PhD candidate Clara da Costa (Landscape Architecture, University of Sheffield, UK), AI and landscape representation |
 |-----------|---|
+| 2024–present | PhD mentor, Gong Qi Chen (Computer Science, CUNY Graduate Center), computer vision and the urban environment |
 | 2023–2025 | Faculty advisor, SUS 7501 capstone projects: *Green Roofs in New York City*; *Climate Justice in New York City* |
 | 2023 | ORCA faculty advisor, green roof technologies. Students: Mouhamadou Dieng, Gildalis Torres |
 | 2022–2023 | Capstone advisor, Grove School of Engineering: reinforcement learning for polyculture gardens, L-system plant morphology, computer vision for streetscapes, and building energy efficiency. Students: Gong Qi Chen, Juan Guerrero, Nicholas Karkut, Alexey Kiriluk |
