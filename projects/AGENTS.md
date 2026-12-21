@@ -1,6 +1,12 @@
 # Project pages — conventions
 
-## Page structure (follow exactly)
+A project page should feel like the project: a planting plan reads differently from a film or an
+installation. The structure below is the house default, and the gallery stays consistent through
+it. A project whose work calls for a different presentation (a scroll-driven map, a full-bleed
+film, a drawing set to zoom) gets one, built on the shared tokens, compared against the default
+and recommended per the root `AGENTS.md` § Ambition.
+
+## Default page structure
 1. `<a class="project-back" href="/projects/">← Projects</a>` — top of `<main>`, before hero
 2. Hero: `<img class="project-hero" ...>` — 16:9, defined in site.css
 3. `.project-header`: title, subtitle, `.project-year` (includes OSE pill if applicable)
@@ -9,7 +15,8 @@
 6. Images, gallery rows, video — directly in `<main>`, outside `.project-description`
 7. Local `<style>#site-main { max-width: 100%; }</style>` on every project page
 
-All shared CSS (hero, meta grid, gallery-row, back link, etc.) is in site.css; use it as is.
+Shared CSS (hero, meta grid, gallery-row, back link, etc.) is in site.css; a new component that
+two pages could use goes there too.
 
 ## OSE projects
 Flushing, Seed Bomb, Harlem Lane Activation, East Harlem Polder. Add `<span class="ose-tag">OSE</span>` to `.project-year` on the page and `.project-meta` on the index card.

@@ -6,13 +6,40 @@ landscape as a product of technology and labor — across a wide range of work: 
 computation, writing, teaching. Course materials live in their course repos, drafts and admin in
 sibling folders under `../`, and one-time talk demos in the `zihao-demo` org.
 
+## Ambition
+Make zihaozhang.cc the site a search committee forwards to one another at midnight with one line:
+"look at this." A first-year student opens it in week one and opens it again as a licensed
+designer ten years later. A mayor's office finds a drawing of its own river and calls the next
+morning. A conference audience pulls it up mid-talk and is still reading when the lights come on.
+Whatever page they land on, one scroll shows them the same line running through a planting plan,
+a painting, a script and a syllabus: landscape is made by technology and labor. The site itself
+proves it, a landscape built by hand and by machine.
+
+Aim ten times higher than the professional benchmark. For the decision in hand, choose a leading
+reference: a design monograph, a top studio's site, a scholar's portfolio, an interactive essay.
+Name what it does exceptionally well and where this site could go further. Compare on the screen
+the visitor actually uses (phone, laptop, projector). Show the difference in a page, a spread, a
+transition or a measured load time. Treat tenfold as ambition and report actual gains honestly.
+
+**How to read the site files.** A finished page records one solution. A convention (this file,
+`projects/AGENTS.md`, `deck-spec.md`) records what the site does today. A memory records a past
+decision and its reasons. Use each as evidence. When a stronger idea calls for a different layout,
+component or method, build the smallest convincing comparison and bring a recommendation.
+
 ## Way of working
 General rules are in `~/.claude/CLAUDE.md`. Here:
-- Act on your own: fix markup and layout, encode and repoint images, edit page copy, keep `tasks/`.
-- Ask first: a new site section or nav change, deleting files, a change to `tokens.css`.
+- Own the result: page structure, layout, new components in site.css, copy, images rebuilt from
+  the originals, gallery order. Fix the cause wherever it lives, across pages if needed.
+- Explore freely: try bold variants on a local branch or in the working tree, preview them, show
+  the strongest two or three side by side and recommend one. `main` carries only what is chosen.
+- Bring a running preview and a recommendation for changes every page shows at once: the nav, a
+  new section, or a new direction in `tokens.css`. A refinement within the settled identity
+  proceeds. Deleting files waits for a yes.
 - Ask through multiple-choice options when a choice is mine.
-- Preview with `py _local/dev-server.py` and show a screenshot before reporting done.
-- Commit each finished change and push it — pushing deploys to the live site.
+- Preview with `py _local/dev-server.py`. Show a screenshot for a new page, a new layout or a
+  look change; routine edits to existing pages and decks report in a line.
+- Commit each finished change and push it; pushing deploys to the live site, and this file is
+  served publicly with it.
 - Git history starts at the 2026-11-11 stable baseline; earlier history is in
   `\\OSE\ose\ZIHAO\archive\zihao-site\git-history-2026-11-11.bundle`. Commit only published
   files, in their final format (AVIF): originals, drafts and trial encodes stay out of the repo.
@@ -47,7 +74,7 @@ outlier — it uses img/ with descriptive names, so the encoder's slides mode sk
 it to slides/slide_NN on its next rebuild). Modules use the shared deck system and carry site
 chrome — spec in assets/deck/deck-spec.md.
 
-Architecture: hand-authored static HTML, served as-is from main/root via .nojekyll — keep it. Shared chrome (head, nav, wrappers) is duplicated per page by design; propagate nav edits across pages with sed.
+Architecture: hand-authored static HTML, served as-is from main/root via .nojekyll. Shared chrome (head, nav, wrappers) is duplicated per page; propagate nav edits across pages with sed. A full Jekyll build was tried and set aside in 2026-06 (Pages' forced front-matter plugin broke `.md` notes); a build step returns when the site's growth makes sed the bottleneck.
 
 Tooling (all in `_local/` — committed and public; check here before writing a new script):
 - `tools/encode_images.py` — the one encoder, for the site and the course tools (they call it
