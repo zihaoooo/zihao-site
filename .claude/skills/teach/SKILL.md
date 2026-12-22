@@ -8,7 +8,7 @@ argument-hint: "[what to change]"
 
 Course: `laar61400` (the one course still on this site). Every other course is its own repo in the `landscape-courses` GitHub org — work there.
 
-1. Read `teaching/<course>/AGENTS.md` — it says which work happens on the site and which in the factory.
+1. Read `teaching/laar61400/AGENTS.md` — page conventions and where the sources live.
 2. Pages are authored here; sources (image originals, video sources, YouTube text) live in `../landscape-courses/laar61400/`, tools in `../landscape-courses/_tools/`.
 3. Task: $ARGUMENTS — ask what to change if this is empty.
 4. Preview and report per the root `AGENTS.md` § Way of working.

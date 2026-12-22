@@ -8,8 +8,13 @@ Used by BOTH sections of the site, which differ only in the chrome above the dec
 | Course lectures | `teaching/<course>/lectures/` | `teaching/<course>/assets/css/main.css` (+ `workflow-shared.css`) | this repo (sources: `../landscape-courses/<course>/`) |
 | Research talks | `talks/<topic>/` | `assets/css/site.css` | this repo (sources: Dropbox `/03_Lectures`) |
 
-Both `<link>` `deck.css` and `<script>` `deck.js` from `/assets/deck/`. Never copy either into a
-factory or a page — extend here, and the whole site follows.
+Both `<link>` `deck.css` and `<script>` `deck.js` from `/assets/deck/`. Extend them here, and the
+whole site follows.
+
+The layouts below are the working vocabulary, enough for most slides. A slide whose argument needs
+its own form (an animated diagram, a live canvas, a drawing that builds) gets a page-local layout in
+the page `<style>`; move it to deck.css when a second deck uses it. Bullet, row and column counts
+below are reading-size guides: judge by the slide on a projector and on a phone.
 
 ## Fonts and colors
 Every font and UI color is a variable in `/assets/css/tokens.css` (the chrome stylesheet
@@ -21,9 +26,14 @@ only for a content color: data series, brand logos, type or color specimens.
 The `.slide .embed` wrapper for typeset cards is in deck.css, and deck.js scales each card to its
 slide (`fitEmbeds`). Pages carry no fit script of their own.
 
+## Image loading
+Every slide image after the first slide carries `loading="lazy"` with `width`/`height`, so a deck
+opens on its first few images instead of all of them. deck.js (`warm`) loads the previous slide and the next two
+ahead of time. Fullscreen and Presenter View load the whole deck (`warmAll`), so a talk keeps going
+without a network: enter either one while still online.
+
 ## Deck layout system
-CSS lives in shared `/assets/deck/deck.css` (one file, all decks) — `<link>` it,
-never copy. Markup is uniform: `.slide` + a system class + plain `<figure><img></figure>` cells
+Markup is uniform: `.slide` + a system class + plain `<figure><img></figure>` cells
 (no wrapper divs, no inline styles). Stage is a 16:9 box; captions/credit in data-cap/data-credit;
 add `data-credit-href="…"` to make the credit a link (e.g. a source video shown as stills).
 On phones (≤560px, outside fullscreen) the deck switches to the **scroll view** — see below.

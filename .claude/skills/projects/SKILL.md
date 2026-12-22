@@ -12,4 +12,5 @@ Work in `projects/<slug>/`, `assets/img/projects/<image folder>/`, and the NAS o
 2. Task: $ARGUMENTS — ask which project and what to change if this is empty.
 3. Encode images from the originals with the tools listed in the root `AGENTS.md`; run `build_thumbs.py` after changing a card image.
 4. New project: the owner hands over a folder of images; encode the AVIFs, then move the originals into the NAS folder under `<slug>\` and add its row to the README table.
-5. Preview and report per the root `AGENTS.md` § Way of working.
+5. Run `build_head.py --apply` when a page is added, renamed or gets a new hero.
+6. Preview and report per the root `AGENTS.md` § Way of working.

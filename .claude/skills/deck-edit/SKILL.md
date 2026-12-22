@@ -7,7 +7,7 @@ description: Launch the local visual editor for a teaching deck, and apply the c
 
 Two jobs, chosen by what the user gives you:
 
-- **A bare invocation / a page reference** (e.g. `/deck-edit week04`) → **launch** the editor.
+- **A bare invocation / a page reference** (e.g. `/deck-edit graphic-design-101`) → **launch** the editor.
 - **A pasted JSON change log** (`{ "page": "...", "changes": [...] }`) → **apply** it to the source HTML.
 
 The editor itself is `_local/deck-editor.js`. It never writes
@@ -15,9 +15,10 @@ files — it records edits as a JSON log the user copies. This skill is the laun
 Layout system: `assets/deck/deck-spec.md`.
 
 ## Resolve the target page
-Lecture pages live in `teaching/laar61400/lectures/`. Accept a week number (`week04`,
-`4`, `04`), a slug, or a full path. Glob `week<NN>-*.html` to get the exact file. If ambiguous or
-missing, list the lecture files and ask which one.
+Lecture pages are `teaching/laar61400/lectures/<slug>.html`; talks are `talks/<topic>/index.html`.
+Accept a slug, a title, a topic or a path, and match it against file names and page titles. The
+`week<NN>-*.html` files are redirect stubs: for a week number, follow the stub's `canonical` link.
+Pick the best match and name it; ask when two fit equally well.
 
 ## Job A — launch
 The user edits in their OWN browser, so launch a real local server (not the preview browser) and
@@ -26,7 +27,7 @@ open the page there. Use the no-cache dev server — it serves `Cache-Control: n
 `deck.js` silently skips the loader).
 
 1. Start the server from the repo root: `py _local/dev-server.py 8137` (background it). Port 8137 by default — pass another if taken.
-2. Build the URL: `http://localhost:8137/teaching/laar61400/lectures/<file>?edit`
+2. Build the URL: `http://localhost:8137/<page path>?edit`
 3. Open it in the user's browser: `Start-Process "<url>"` via PowerShell.
 4. Tell the user: the toolbar loads automatically (`?edit` + localhost trigger the loader in
    `deck.js`). Edit visually, then click **Copy changes** and paste the JSON back here to apply.
@@ -59,4 +60,5 @@ After applying: summarize what changed per slide. Commit and push per `AGENTS.md
 ## Notes
 - The `auto`/`hero`/`auto-rows` image slides are positioned by `layoutAuto()` — there are no `box`
   ops for them; never hand-position their figures.
-- If a change log's `page` doesn't match an existing file, stop and ask — don't guess a different deck.
+- When a change log's `page` has moved (a stub or a renamed slug), find the deck whose captions match
+  `slideCap` and say which file you used. Ask when no deck matches.

@@ -32,12 +32,16 @@ General rules are in `~/.claude/CLAUDE.md`. Here:
   the originals, gallery order. Fix the cause wherever it lives, across pages if needed.
 - Explore freely: try bold variants on a local branch or in the working tree, preview them, show
   the strongest two or three side by side and recommend one. `main` carries only what is chosen.
-- Bring a running preview and a recommendation for changes every page shows at once: the nav, a
-  new section, or a new direction in `tokens.css`. A refinement within the settled identity
-  proceeds. Deleting files waits for a yes.
+- Ship directly whatever is measurably better and keeps the look: speed, metadata, accessibility,
+  a bug, a component refactor, on one page or on all of them.
+- Bring a running preview and a recommendation when the look changes on every page at once: the
+  nav, a new section, a new direction in `tokens.css`. Deleting files waits for a yes.
+- Use any web technique a page earns: canvas, WebGL, SVG, scroll-driven animation, a library.
+  Load it on that page alone and give it a phone layout and a reduced-motion state.
 - Ask through multiple-choice options when a choice is mine.
-- Preview with `py _local/dev-server.py`. Show a screenshot for a new page, a new layout or a
-  look change; routine edits to existing pages and decks report in a line.
+- Preview with `py _local/dev-server.py`. Check a shared CSS/JS change or a new layout once at the
+  end, on a desktop and a phone width. Show a screenshot for a new page, a new layout or a look
+  change; routine edits to existing pages and decks report in a line.
 - Commit each finished change and push it; pushing deploys to the live site, and this file is
   served publicly with it.
 - Git history starts at the 2026-11-11 stable baseline; earlier history is in
@@ -63,16 +67,19 @@ General rules are in `~/.claude/CLAUDE.md`. Here:
 - talks/ — research talk deck modules + gallery, authored here directly; source PPTX/PDF live in Dropbox `/Zihao Zhang/03_Lectures`.
 - tasks/ — one markdown ticket per piece of open work, any size, with Status and Done when.
   Move a finished ticket to tasks/done/.
-- .claude/skills/ — workspace shortcuts: `/cv`, `/teach`, `/projects`, `/deck-edit`. Each points to its folder's docs.
+- .claude/skills/ — workspace shortcuts: `/cv`, `/teach`, `/projects`, `/deck-edit`. Each points to
+  its folder's docs. Edit them here; `.agents/skills/` holds Codex pointers whose name and
+  description match.
 - A new kind of page gets its own top-level `/<section>/index.html` with site chrome and a nav
   link on every page.
+- 404.html — the not-found page GitHub Pages serves for any missing URL.
 
 teaching/laar61400/ and talks/<topic>/ are authored here directly; this repo is the source of truth. laar61400's sources (lecture originals, video sources, YouTube text) live in `../landscape-courses/laar61400/`; shared course tools in `../landscape-courses/_tools/`.
 
-talks/ modules: each a deck page in its own subfolder, index.html + slides/ (bedac is the
-outlier — it uses img/ with descriptive names, so the encoder's slides mode skips it; normalize
-it to slides/slide_NN on its next rebuild). Modules use the shared deck system and carry site
-chrome — spec in assets/deck/deck-spec.md.
+talks/ modules: each a deck page in its own subfolder on the shared deck system, with site chrome;
+spec in assets/deck/deck-spec.md. Images sit in slides/slide_NN (whole exported slides) or in img/
+with descriptive names (a deck built from single images, like bedac); the encoder's slides mode
+covers slides/ only.
 
 Architecture: hand-authored static HTML, served as-is from main/root via .nojekyll. Shared chrome (head, nav, wrappers) is duplicated per page; propagate nav edits across pages with sed. A full Jekyll build was tried and set aside in 2026-06 (Pages' forced front-matter plugin broke `.md` notes); a build step returns when the site's growth makes sed the bottleneck.
 
@@ -83,23 +90,27 @@ Tooling (all in `_local/` — committed and public; check here before writing a 
   module's index.html. Lecture images are page images and use `dir` mode. `encode_one()` is
   importable for curated names/panoramas.
 - `tools/build_favicon.py` — rebuild the seal images (see assets/icons above).
-- `tools/build_thumbs.py` — rebuild the projects-gallery thumbnails into `assets/img/thumbs/`
-  and repoint `projects/index.html`. Run after changing a card image. Dry-runs by default;
+- `tools/build_thumbs.py` — thumbnails for the projects and talks galleries, into `assets/img/thumbs/`,
+  and repoint the gallery page. Point the card at the full image, then run it. Dry-runs by default;
   `--apply` writes.
+- `tools/build_head.py` — descriptions, canonical URLs and link-preview cards for every page outside
+  teaching/laar61400. The page list at its top holds the text and the card image. Add a new page
+  there and run it with `--apply`; it also writes `sitemap.xml`.
 - `dev-server.py` — local preview with `Cache-Control: no-store`; use it for every preview
   (`py -m http.server` caches CSS and makes a correct page look broken).
 - `tools/notes-crypto.py` — encrypt/decrypt the `data-notes-full` presenter notes in decks.
 - `cv/build_external_pdf.py` — build the public CV PDF.
 
 Image standard: AVIF everywhere, UI screenshots included — q65 for page images, q80 for talks
-slides — long edge ≤1920, encoded by `_local/tools/encode_images.py`. Talks slides published
+slides — long edge ≤1920, encoded by `_local/tools/encode_images.py`. Link-preview cards
+(`assets/img/og/`, 1200×630) are JPEG, the format mail and chat apps can show. Talks slides published
 before the merge are still WebP; they convert on their next rebuild. Web copies live in
 this repo; keep the high-quality originals outside it. Project originals live on the NAS at
 `\\OSE\ose\ZIHAO\archive\project-originals\`, one folder per project; its README holds the folder rules. A new project's
 originals: encode the AVIFs here, then file the originals there. Encode from the originals (the web copies are
 already lossy). Declare `width`/`height` on every `<img>` (the `img{height:auto}` guard in
 site.css keeps the attributes from fighting a CSS width) and `loading="lazy"` on anything below
-the fold.
+the fold; `fetchpriority="high"` on a hero.
 
 Workflow:
 - Find-and-replace across HTML: sed via Bash (PowerShell double-encodes UTF-8).

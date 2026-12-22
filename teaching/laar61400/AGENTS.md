@@ -6,11 +6,11 @@ outside the repo in `../../../landscape-courses/laar61400/` (video sources and Y
 `tutorials/<slug>/`, syllabus scratch in `_course/`). Tools: `../../../landscape-courses/_tools/`.
 Lecture image originals are on the NAS at
 `\\OSE\ose\ZIHAO\archive\landscape-courses\laar61400\lectures\<slug>\`.
-The notes below are the page conventions.
-
+The notes below are the page conventions. Facts, URLs and script hooks hold as written; layout and
+copy patterns are defaults, and a page that teaches better another way gets that way.
 
 ## Announcements (`announcements.html`)
-Hand-authored, not factory output. Weekly housekeeping — newest week first, `.ann-week current`
+Hand-authored. Weekly housekeeping — newest week first, `.ann-week current`
 at top; demote past weeks to a collapsed `<details class="ann-week past">` with a
 `<summary class="ann-week-head">`, stacked below newest first. Linked from a
 highlighted `.panel-announce` block sitting directly under the brand block in every page's nav
@@ -29,8 +29,7 @@ highlighted `.panel-announce` block sitting directly under the brand block in ev
 Optional self-paced tutorials, hand-authored on the site in the `.wf-doc` layout; header chip `EXTRA`. Optional items sit at the end of their nav section (tutorials under Workflows, after WF06) with a `<span class="panel-tag">Extra</span>` inside the link (Workflows also lists AI Workflows → `/talks/agents-in-practice/`); optional lectures get no slot in the Weekly Schedule.
 - `ramp-on-slope.html` — Ramp on a Slope (ADA ramp: minimum length, plan angle, switchbacks). Diagrams are inline SVG in the page. A walkthrough video (Sweep1 and Flow) sits above the spec strip; its sources and YouTube text live in `landscape-courses/laar61400/tutorials/ramp-on-slope/`.
 
-WF pages are hand-authored HTML only — the old per-workflow `.md` sources were deleted
-(2026-06). Edit the `.html` directly; don't recreate or look for markdown sources.
+WF pages are hand-authored; the `.html` is the source.
 
 ## WF page conventions
 - Layout: `<div class="wf-wrap wf-doc">` (single-column steps, number in the margin, ~64ch text;
