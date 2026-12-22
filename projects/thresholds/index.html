@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thresholds of Winter &mdash; Zihao Zhang</title>
+  <!-- share: written by _local/tools/build_head.py -->
+  <meta name="description" content="More than a century of daily temperatures in Central Park, one row per year and one column per day, read as a dense field of repetition and disruption.">
+  <link rel="canonical" href="https://zihaozhang.cc/projects/thresholds/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zihao Zhang">
+  <meta property="og:title" content="Thresholds of Winter — Zihao Zhang">
+  <meta property="og:description" content="More than a century of daily temperatures in Central Park, one row per year and one column per day, read as a dense field of repetition and disruption.">
+  <meta property="og:url" content="https://zihaozhang.cc/projects/thresholds/">
+  <meta property="og:image" content="https://zihaozhang.cc/assets/img/og/thresholds-hero.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;700&amp;family=DM+Serif+Display&amp;family=Noto+Serif+SC:wght@300&amp;family=STIX+Two+Text:ital@0;1&amp;display=swap" as="style">
+  <!-- /share -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/assets/css/tokens.css" as="style">
@@ -134,27 +148,27 @@
       <a class="project-back" href="/projects/">&larr; Projects</a>
 
       <!-- Hero -->
-      <img class="project-hero" src="/assets/img/projects/Thresholds/hero.avif" alt="A heatmap of daily maximum temperatures in Central Park, one row per year from 1870 to 2025, blue in winter and red through summer" width="1600" height="900">
+      <img class="project-hero" fetchpriority="high" src="/assets/img/projects/Thresholds/hero.avif" alt="A heatmap of daily maximum temperatures in Central Park, one row per year from 1870 to 2025, blue in winter and red through summer" width="1600" height="900">
 
       <!-- Title -->
       <h1 class="project-title">Thresholds of Winter</h1>
       <p class="project-year">2025 &middot; Data Visualization</p>
 
       <!-- Meta -->
-      <div class="project-meta-grid" style="grid-template-columns: 1fr;">
+      <div class="project-meta-grid">
         <div>
           <span class="project-meta-label">Part of</span>
           <ul class="project-meta-list">
             <li><a href="https://resiliencelighthouse.cargo.site/thresholds-of-winter">Urban Resilience Lighthouse</a> <span class="role">&mdash; reading cold, heat, and dormancy in Central Park</span></li>
           </ul>
         </div>
-        <div style="margin-top:20px">
+        <div>
           <span class="project-meta-label">Support</span>
           <ul class="project-meta-list">
             <li>U.S. Department of Energy <span class="role">&mdash; research grant</span></li>
           </ul>
         </div>
-        <div style="margin-top:20px">
+        <div>
           <span class="project-meta-label">Data</span>
           <ul class="project-meta-list">
             <li>NOAA daily records, Central Park station <span class="role">&mdash; 1870&ndash;2025, daily minimum and maximum temperature</span></li>
@@ -582,5 +596,6 @@
     });
   })();
   </script>
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>

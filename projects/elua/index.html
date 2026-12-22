@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ELUA &mdash; Zihao Zhang</title>
+  <!-- share: written by _local/tools/build_head.py -->
+  <meta name="description" content="Two gantry robots seed, water, weed and prune polyculture gardens as imperfect agents in a system that keeps changing.">
+  <link rel="canonical" href="https://zihaozhang.cc/projects/elua/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zihao Zhang">
+  <meta property="og:title" content="ELUA — Zihao Zhang">
+  <meta property="og:description" content="Two gantry robots seed, water, weed and prune polyculture gardens as imperfect agents in a system that keeps changing.">
+  <meta property="og:url" content="https://zihaozhang.cc/projects/elua/">
+  <meta property="og:image" content="https://zihaozhang.cc/assets/img/og/elua-hero.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;700&amp;family=DM+Serif+Display&amp;family=Noto+Serif+SC:wght@300&amp;family=STIX+Two+Text:ital@0;1&amp;display=swap" as="style">
+  <!-- /share -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/assets/css/tokens.css" as="style">
@@ -68,14 +82,14 @@
       <a class="project-back" href="/projects/">&larr; Projects</a>
 
       <!-- Hero -->
-      <img class="project-hero" src="/assets/img/projects/elua/Hero.avif" alt="Ecological Laboratory for Urban Agriculture" width="1920" height="1446">
+      <img class="project-hero" fetchpriority="high" src="/assets/img/projects/elua/Hero.avif" alt="Ecological Laboratory for Urban Agriculture" width="1920" height="1446">
 
       <!-- Title -->
       <h1 class="project-title">Ecological Laboratory for Urban Agriculture</h1>
       <p class="project-year">2022&ndash;2025 &middot; Research</p>
 
       <!-- Meta -->
-      <div class="project-meta-grid" style="grid-template-columns: 1fr;">
+      <div class="project-meta-grid">
         <div>
           <span class="project-meta-label">Collaborators</span>
           <ul class="project-meta-list">
@@ -155,9 +169,9 @@
       </div>
 
       <div class="media-4up">
-        <video src="/assets/img/projects/elua/robot_01.mp4" autoplay loop muted playsinline aria-label="Robot picking up seeds"></video>
-        <video src="/assets/img/projects/elua/robot_02.mp4" autoplay loop muted playsinline aria-label="Robot planting seeds"></video>
-        <video src="/assets/img/projects/elua/robot_03.mp4" autoplay loop muted playsinline aria-label="Robot in operation"></video>
+        <video src="/assets/img/projects/elua/robot_01.mp4" data-autoplay loop muted playsinline aria-label="Robot picking up seeds" preload="metadata" width="300" height="534"></video>
+        <video src="/assets/img/projects/elua/robot_02.mp4" data-autoplay loop muted playsinline aria-label="Robot planting seeds" preload="metadata" width="300" height="534"></video>
+        <video src="/assets/img/projects/elua/robot_03.mp4" data-autoplay loop muted playsinline aria-label="Robot in operation" preload="metadata" width="300" height="534"></video>
         <img src="/assets/img/projects/elua/robot_04.avif" alt="Seeds sown into the bed under grow lights" loading="lazy" width="1080" height="1920">
       </div>
 
@@ -175,7 +189,7 @@
       <div class="gallery-row">
         <img src="/assets/img/projects/elua/experiment_01.avif" alt="Screen capture of the plant-tracking interface" style="flex: 1.7778" loading="lazy" width="1600" height="900">
         <img src="/assets/img/projects/elua/experiment_02.avif" alt="Watering nozzle: CAD model and printed prototypes" style="flex: 1.1615" loading="lazy" width="1920" height="1653">
-        <video src="/assets/img/projects/elua/spray.mp4" autoplay loop muted playsinline style="flex: 0.5625; width: 0; min-width: 0; height: auto; display: block;" aria-label="The nozzle spraying water over a planting bed"></video>
+        <video src="/assets/img/projects/elua/spray.mp4" data-autoplay loop muted playsinline style="flex: 0.5625; width: 0; min-width: 0; height: auto; display: block;" aria-label="The nozzle spraying water over a planting bed" preload="metadata" width="720" height="1280"></video>
       </div>
 
       <div class="media-full">
@@ -251,6 +265,7 @@
     </main>
   </div>
 
+  <script src="/assets/js/site.js"></script>
   <script src="/assets/js/lightbox.js"></script>
 </body>
 </html>

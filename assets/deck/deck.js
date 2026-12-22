@@ -1,5 +1,5 @@
 /* ============================================================
-   Slide deck — shared carousel controller (factory standard)
+   Slide deck — shared carousel controller
    Used by teaching/<course>/lectures/ AND talks/<topic>/ — site-wide, not
    teaching-only, which is why it lives under /assets/.
    Page-agnostic: reads #deck data attributes.
@@ -39,7 +39,17 @@
     a.textContent = credit || href;
     el.appendChild(a);
   }
+  // slide images are lazy: start loading the previous slide and the next two before they are shown
+  function warm(){
+    slides.slice(Math.max(0, i-1), i+3).forEach(s=>
+      s.querySelectorAll('img[loading="lazy"]').forEach(im=>{ im.loading = 'eager'; }));
+  }
+  // presenting: load the whole deck, so a talk survives the room losing its network
+  function warmAll(){
+    slides.forEach(s=>s.querySelectorAll('img[loading="lazy"]').forEach(im=>{ im.loading = 'eager'; }));
+  }
   function render(){
+    warm();
     slides.forEach((s,n)=>s.classList.toggle('on', n===i));
     if(jump !== document.activeElement) jump.value = (i+1);
     total.textContent = ' / ' + slides.length;
@@ -98,6 +108,7 @@
     const f = inFS();
     fsBtn.innerHTML = f ? '&#x2715;' : '&#x26F6;';
     fsBtn.setAttribute('aria-label', f ? 'Exit full screen' : 'Present full screen');
+    if(f) warmAll();
     if(f && deck.focus) deck.focus();
   }
   fsBtn.addEventListener('click', toggleFS);
@@ -322,6 +333,7 @@ ${PAGE_CSS}
     const needs = notesLocked && !fullNotes.some(Boolean);
     const pass = needs ? (localStorage.getItem(PASS_KEY) || prompt('Passphrase for speaker notes:')) : null;
     if(needs && !pass) return;
+    warmAll();
     const w = window.open('', 'laar61400-' + DECK_ID + '-presenter', 'width=940,height=720');
     if(!w){ alert('Popup blocked — allow popups for this site to open Presenter view.'); return; }
     if(needs && !await decryptNotes(pass)){
@@ -795,7 +807,7 @@ ${PAGE_CSS}
 })();
 
 /* Local-only editor auto-loader. Inert on the live site: the hostname check fails
-   off localhost, and _local/ is gitignored so it never deploys. Open any deck page
+   off localhost. Open any deck page
    with ?edit on a local dev server to load the visual edit overlay. */
 (function () {
   var h = location.hostname;

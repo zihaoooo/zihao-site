@@ -1,8 +1,8 @@
-"""Build the projects-gallery thumbnails.
+"""Build the thumbnails for the projects and talks galleries.
 
-The gallery renders every card in a 275x206 box, but shipped the full project
-image -- ~30x more pixel data than the page can show. This writes one AVIF per
-card into assets/img/thumbs/ and repoints projects/index.html at it.
+Point a card's <img> at the full image, then run this: it writes one AVIF per card
+into assets/img/thumbs/ and repoints the gallery page at it. Cards already on a
+thumbnail are left alone.
 
 Sizing: the card box is capped at 277px by #site-wrap's 1200px max-width, so
 550px covers a 2x display. Two cards magnify their image with a CSS transform
@@ -20,65 +20,53 @@ from PIL import Image
 
 BOX_W   = 275          # rendered card width, px
 DPR     = 2            # target pixel density
-QUALITY = 65           # site standard, matches encode_avif.py
+QUALITY = 65           # site standard, matches encode_images.py
 OUT     = 'assets/img/thumbs'
-PAGE    = 'projects/index.html'
+# gallery page: (card class, thumbnail name prefix)
+PAGES   = {'projects': ('project-card', ''), 'talks': ('talk-card', 'talk-')}
 
 apply_ = '--apply' in sys.argv
-# The card's image is usually the anchor's first child, but a few cards wrap it
-# in a cropping <div> -- so take the first <img> that follows the anchor.
-card_re = re.compile(r'<a class="project-card" href="/projects/([^/"]+)/">.*?(<img\b[^>]*>)', re.S)
+os.makedirs(OUT, exist_ok=True)
 
-src_html = io.open(PAGE, encoding='utf-8', newline='').read()
-if apply_:
-    os.makedirs(OUT, exist_ok=True)
 
-before = after = 0
-edits = []
-for slug, tag in card_re.findall(src_html):
-    src = urllib.parse.unquote(re.search(r'src="([^"]+)"', tag).group(1))
-    if src.lower().endswith('.svg'):
-        print('%-14s skip (svg)' % slug); continue
-    path = src.lstrip('/')
-    if not os.path.isfile(path):
-        print('%-14s MISSING %s' % (slug, path)); continue
-
-    scale = 1.0
-    sm = re.search(r'transform:\s*scale\(([\d.]+)\)', tag)
-    if sm:
-        scale = float(sm.group(1))
-    target = int(BOX_W * DPR * scale + 0.5)
-
-    with Image.open(path) as im:
-        im = im.convert('RGB')
-        w, h = im.size
-        if w > target:
-            im = im.resize((target, round(h * target / w)), Image.LANCZOS)
-        dst = os.path.join(OUT, slug + '.avif')
+def build(section, card_class, prefix):
+    page = section + '/index.html'
+    # The image is usually the anchor's first child, but a few cards wrap it in a cropping
+    # <div> -- so take the first <img> that follows the anchor.
+    card_re = re.compile(r'<a class="%s" href="/%s/([^/"]+)/">.*?(<img\b[^>]*>)' % (card_class, section), re.S)
+    out = io.open(page, encoding='utf-8', newline='').read()
+    for slug, tag in card_re.findall(out):
+        ref = re.search(r'src="([^"]+)"', tag).group(1)
+        path = urllib.parse.unquote(ref).lstrip('/')
+        if path.startswith(OUT):
+            print('%-20s up to date' % slug); continue
+        if path.lower().endswith('.svg'):
+            print('%-20s skip (svg)' % slug); continue
+        if not os.path.isfile(path):
+            print('%-20s MISSING %s' % (slug, path)); continue
+        sm = re.search(r'transform:\s*scale\(([\d.]+)\)', tag)
+        target = int(BOX_W * DPR * (float(sm.group(1)) if sm else 1) + 0.5)
+        with Image.open(path) as im:
+            im = im.convert('RGB')
+            w, h = im.size
+            if w > target:
+                im = im.resize((target, round(h * target / w)), Image.LANCZOS)
+        dst = '%s/%s%s.avif' % (OUT, prefix, slug)
         buf = io.BytesIO()
         im.save(buf, 'AVIF', quality=QUALITY)
-        nw, nh = im.size
+        print('%-20s %5dKB -> %4dKB   %dx%d -> %dx%d'
+              % (slug, os.path.getsize(path) // 1024, buf.tell() // 1024, w, h, *im.size))
         if apply_:
             io.open(dst, 'wb').write(buf.getvalue())
+        new = tag.replace(ref, '/' + dst)
+        new = re.sub(r'\bwidth="\d+"', 'width="%d"' % im.width, new)
+        new = re.sub(r'\bheight="\d+"', 'height="%d"' % im.height, new)
+        out = out.replace(tag, new, 1)
+    if apply_:
+        io.open(page, 'w', encoding='utf-8', newline='').write(out)
 
-    b, a = os.path.getsize(path), buf.tell()
-    before += b; after += a
-    print('%-14s %5dKB -> %4dKB   %dx%d -> %dx%d%s'
-          % (slug, b // 1024, a // 1024, w, h, nw, nh,
-             '   scale %.1f' % scale if scale != 1 else ''))
 
-    new_tag = tag.replace(re.search(r'src="([^"]+)"', tag).group(1), '/' + dst.replace(os.sep, '/'))
-    new_tag = re.sub(r'\bwidth="\d+"', 'width="%d"' % nw, new_tag)
-    new_tag = re.sub(r'\bheight="\d+"', 'height="%d"' % nh, new_tag)
-    edits.append((tag, new_tag))
-
-print('\ngallery images: %.2f MB -> %.2f MB  (%d%% smaller)'
-      % (before / 1048576, after / 1048576, 100 - 100 * after // before))
-if apply_:
-    out = src_html
-    for old, new in edits:
-        out = out.replace(old, new, 1)
-    io.open(PAGE, 'w', encoding='utf-8', newline='').write(out)
-    print('rewrote %s (%d cards)' % (PAGE, len(edits)))
-else:
+for section, (card_class, prefix) in PAGES.items():
+    build(section, card_class, prefix)
+if not apply_:
     print('dry run -- pass --apply to write')

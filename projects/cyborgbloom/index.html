@@ -4,6 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cyborg Bloom &mdash; Zihao Zhang</title>
+  <!-- share: written by _local/tools/build_head.py -->
+  <meta name="description" content="A cybernetic machine that challenges the boundary between ecology and technology: sensor data drives its rings of light.">
+  <link rel="canonical" href="https://zihaozhang.cc/projects/cyborgbloom/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zihao Zhang">
+  <meta property="og:title" content="Cyborg Bloom — Zihao Zhang">
+  <meta property="og:description" content="A cybernetic machine that challenges the boundary between ecology and technology: sensor data drives its rings of light.">
+  <meta property="og:url" content="https://zihaozhang.cc/projects/cyborgbloom/">
+  <meta property="og:image" content="https://zihaozhang.cc/assets/img/og/cyborgbloom-hero.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;700&amp;family=DM+Serif+Display&amp;family=Noto+Serif+SC:wght@300&amp;family=STIX+Two+Text:ital@0;1&amp;display=swap" as="style">
+  <!-- /share -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/assets/css/tokens.css" as="style">
@@ -51,7 +65,7 @@
       <a class="project-back" href="/projects/">&larr; Projects</a>
 
       <!-- Hero -->
-      <img class="project-hero" src="/assets/img/projects/CyborgBloom/hero.avif" alt="Cyborg Bloom installation" width="1920" height="1161">
+      <img class="project-hero" fetchpriority="high" src="/assets/img/projects/CyborgBloom/hero.avif" alt="Cyborg Bloom installation" width="1920" height="1161">
 
       <!-- Title -->
       <h1 class="project-title">Cyborg Bloom</h1>
@@ -83,7 +97,7 @@
 
       <!-- Wobble video — autoplay loop muted = GIF equivalent -->
       <div class="media-full">
-        <video src="/assets/img/projects/CyborgBloom/wobble.mp4" autoplay loop muted playsinline style="width:100%; display:block;"></video>
+        <video src="/assets/img/projects/CyborgBloom/wobble.mp4" data-autoplay loop muted playsinline style="width:100%; display:block;" preload="metadata" width="1280" height="720"></video>
       </div>
 
       <!-- Detail shots -->
@@ -122,6 +136,7 @@
     </main>
   </div>
 
+  <script src="/assets/js/site.js"></script>
   <script src="/assets/js/lightbox.js"></script>
 </body>
 </html>

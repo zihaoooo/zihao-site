@@ -178,17 +178,6 @@ body {
 /* text pages (About, Publications, Teaching) keep a reading width */
 #site-main.site-main--narrow { max-width: 720px; }
 
-/* ── Section label ── */
-.site-label {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--gray-500);
-  margin-bottom: 20px;
-  display: block;
-}
-
 /* ── Page title ── */
 .site-title {
   font-family: var(--font-display);
@@ -322,13 +311,6 @@ body {
   opacity: 0.4;
   pointer-events: none;
 }
-
-/* ── Placeholder page content ── */
-.site-placeholder {
-  padding: 80px 0;
-  color: var(--gray-300);
-}
-.site-placeholder .site-title { color: var(--gray-300); }
 
 /* ── Mobile ── */
 @media (max-width: 700px) {
@@ -483,8 +465,7 @@ body {
 
 .project-meta-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 32px;
+  gap: 20px;
   margin-bottom: 36px;
   padding-bottom: 32px;
   border-bottom: 1px solid var(--gray-200);
@@ -542,7 +523,6 @@ body {
   letter-spacing: 0.03em;
 }
 .project-back:hover { color: var(--gray-900); }
-.project-presentation { font-size: 12px; color: var(--gray-500); margin-top: 32px; }
 
 /* ── Media grids ── */
 .media-full { width: 100%; display: block; margin: 24px 0; }
@@ -568,10 +548,9 @@ body {
    shift, and lazy-loading can judge what is really below the fold) without the
    declared pixel height fighting a CSS width. Lowest specificity on purpose --
    deck.css and any inline style still win. */
-img { height: auto; }
+img, video { height: auto; }
 
 @media (max-width: 700px) {
-  .project-meta-grid { grid-template-columns: 1fr; gap: 24px 0; }
   .media-2up,
   .media-3up { grid-template-columns: 1fr; }
   /* .media-4up intentionally not collapsed — stays as a row */

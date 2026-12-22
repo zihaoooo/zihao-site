@@ -1,7 +1,7 @@
 /* ============================================================
    Deck editor — LOCAL ONLY visual-adjustment overlay (Option B)
-   Lives in _local/ (gitignored, never deployed). Loaded via a
-   bookmarklet on a localhost page. Coexists with deck.js: it
+   Refuses to run off localhost. Loaded by deck.js when a deck
+   page on localhost has ?edit. Coexists with deck.js: it
    suppresses the lightbox while editing and re-runs nothing it
    doesn't own. It NEVER writes files — it records every change as
    a JSON log you copy to clipboard and hand to Claude to apply.

@@ -1,4 +1,4 @@
-"""Local dev server for editing teaching decks. LOCAL ONLY (lives in _local/, gitignored).
+"""Local dev server for editing teaching decks. Binds to 127.0.0.1.
 
 Serves the site root with Cache-Control: no-store so edits to deck.js / deck.css /
 deck-editor.js are always picked up — the `?edit` auto-loader in deck.js then fires reliably.

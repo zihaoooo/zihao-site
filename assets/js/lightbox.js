@@ -73,17 +73,15 @@
   document.addEventListener('DOMContentLoaded', function () {
     var main = document.getElementById('site-main');
     if (!main) return;
-    imgs = Array.from(main.querySelectorAll('img'));
+    /* images inside a link keep the link's behavior */
+    imgs = Array.from(main.querySelectorAll('img')).filter(function (img) { return !img.closest('a, button'); });
     imgs.forEach(function (img, i) {
       img.classList.add('lb-trigger');
-      /* images inside a link keep the link's behavior */
-      if (!img.closest('a, button')) {
-        img.tabIndex = 0;
-        img.setAttribute('role', 'button');
-        img.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
-        });
-      }
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); }
+      });
       img.addEventListener('click', function () { open(i); });
     });
   });
