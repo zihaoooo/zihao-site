@@ -1,8 +1,7 @@
 """Render _local/cv/external_cv.md into the external CV PDF.
 
 External style: Roboto body, Roboto Condensed Bold heads, black and white,
-two-column date/content entries (shared with the Penn application materials,
-which import the styles and header from here).
+two-column date/content entries. Other CV scripts import the styles and header.
 
     py _local/cv/build_external_pdf.py [out.pdf]
 """
