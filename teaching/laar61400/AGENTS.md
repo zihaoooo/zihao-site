@@ -5,7 +5,7 @@ This folder is the source of truth for the course pages: author and fix them her
 outside the repo in `../../../landscape-courses/laar61400/` (video sources and YouTube text in `workflows/<slug>/` and
 `tutorials/<slug>/`, syllabus scratch in `_course/`). Tools: `../../../landscape-courses/_tools/`.
 Lecture image originals are on the NAS at
-`\\OSE\ose\ZIHAO\archive\landscape-courses\laar61400\lectures\<slug>\`.
+`\\OSE\ose\ZIHAO\archive\landscape-courses\2026-3fall-laar61400\lectures\<slug>\`.
 The notes below are the page conventions. Facts, URLs and script hooks hold as written; layout and
 copy patterns are defaults, and a page that teaches better another way gets that way.
 
