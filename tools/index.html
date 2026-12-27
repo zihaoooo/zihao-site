@@ -76,8 +76,8 @@
           <h2 class="tool-h2">Work with me</h2>
           <div class="tool-text">
             <p>I am happy to take on consulting: a custom tool built around the way your office works, or a workshop that teaches your team to build its own.</p>
-            <p>Write to me at <a href="mailto:zzhang@ccny.cuny.edu">zzhang@ccny.cuny.edu</a>.</p>
           </div>
+          <div class="tool-actions"><button class="tool-btn" type="button" data-mail="ude.ynuc.yncc gnahzz">Email me</button></div>
         </section>
         <section>
           <h2 class="tool-h2">Support the tools</h2>
@@ -92,5 +92,14 @@
   </div>
 
   <script src="/assets/js/site.js"></script>
+  <script>
+    // The address is put together on the click, so it is not in the page for harvesters to read.
+    document.querySelectorAll('[data-mail]').forEach(b => b.addEventListener('click', () => {
+      const [host, name] = b.dataset.mail.split(' ').map(s => [...s].reverse().join(''));
+      const a = document.createElement('a');
+      a.className = b.className; a.textContent = name + '@' + host; a.href = 'mailto:' + a.textContent;
+      b.replaceWith(a); a.focus(); a.click();
+    }));
+  </script>
 </body>
 </html>
