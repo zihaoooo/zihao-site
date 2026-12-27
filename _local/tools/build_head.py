@@ -19,8 +19,8 @@ ELUA = P + 'elua/Hero.avif'
 # url path: (description, card image, vertical crop 0 top - 1 bottom)
 PAGES = {
     '/': ('Associate professor of landscape architecture at the City College of New York. He studies landscape as a product of technology and labor, through writing, prototyping and design.', ELUA, .5),
-    '/projects/': ('Projects by Zihao Zhang: robotic gardens, land art, urban research, climate data and procedural ink-wash landscapes.', P + 'HundredQuarters/hero.avif', .5),
-    '/projects/hundredquarters/': ('A procedural system that generates landscape scrolls and their music: each video is one continuous handscroll rendered from a score.', P + 'HundredQuarters/hero.avif', .5),
+    '/projects/': ('Projects by Zihao Zhang: robotic gardens, land art, urban research, climate data and procedural ink-wash landscapes.', P + 'Parallax/hero.avif', .5),
+    '/projects/parallax/': ('A study of the Chinese landscape scroll, carried out by building one: ink-wash mountains, water and mist set at measured distances and moved past a train window.', P + 'Parallax/hero.avif', .5),
     '/projects/hole/': ('Can we dig a hole in a public park? A pit and a mound suspend mowing on a Harlem lawn and ask whose care decides what a park may become.', P + 'Hole/mound-flags.avif', .5),
     '/projects/lighthouse/': ('Research on extreme heat in New York City, block by block: a tool for placing the next street tree, a field guide to Harlem and drawings of climate data.', P + 'lighthouse/harlem-3pm.avif', .5),
     '/projects/hydroponics/': ('A hydroponic system built in a tiny New York City apartment for under $80: minimal footprint, minimal budget, maximum yield.', P + 'Hydroponics/hero.avif', .5),
