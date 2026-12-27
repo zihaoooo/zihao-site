@@ -29,6 +29,13 @@
 .tool-two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 72px; padding-top: 32px; border-top: 1px solid var(--gray-200); }
 .tool-two .tool-h2 { margin-top: 0; }
 
+/* on the list of tools the offers open the page and the tools follow */
+.tool-two--top { margin-top: 36px; padding: 28px 0 36px; border-bottom: 1px solid var(--gray-200); }
+.tool-two--top section { display: flex; flex-direction: column; }
+.tool-two--top .tool-actions { margin-top: auto; padding-top: 20px; }
+.tool-h2--list { margin-top: 44px; }
+.tool-h2--list + .tool-card { margin-top: 20px; }
+
 @media (max-width: 700px) {
   .tool-two { grid-template-columns: 1fr; }
   .tool-h2 { margin-top: 56px; }
