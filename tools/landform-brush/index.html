@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Landform Brush &mdash; Zihao Zhang</title>
   <!-- share: written by _local/tools/build_head.py -->
-  <meta name="description" content="A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in five short clips.">
+  <meta name="description" content="A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in six short clips.">
   <link rel="canonical" href="https://zihaozhang.cc/tools/landform-brush/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zihao Zhang">
   <meta property="og:title" content="Landform Brush — Zihao Zhang">
-  <meta property="og:description" content="A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in five short clips.">
+  <meta property="og:description" content="A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in six short clips.">
   <meta property="og:url" content="https://zihaozhang.cc/tools/landform-brush/">
   <meta property="og:image" content="https://zihaozhang.cc/assets/img/og/assets-img-tools-landform-brush-hero.jpg">
   <meta property="og:image:width" content="1200">
@@ -68,7 +68,7 @@
       <video class="tool-clip" src="/assets/img/tools/landform-brush/hero.mp4" poster="/assets/img/tools/landform-brush/hero.avif" data-autoplay loop muted playsinline preload="metadata" width="1600" height="900" aria-label="A slope is brushed into a mound and a hollow, then a wall and a round platform are set into it"></video>
 
       <h1 class="site-title" style="margin-top:32px;">Landform Brush</h1>
-      <p class="tool-lead" style="margin-top:0;">Shape the ground in Rhino with a brush. Contours follow every stroke, and a curve becomes a retaining wall or a platform.</p>
+      <p class="tool-lead" style="margin-top:0;">Shape the ground in Rhino with a brush. Contours follow every stroke, and a line drawn on the ground becomes a retaining wall or a platform.</p>
       <div class="tool-actions">
         <a class="tool-btn tool-btn--main" href="#install">Install, free</a>
         <a class="tool-btn" href="https://github.com/zihaoooo/landform-brush">Source on GitHub</a>
@@ -90,7 +90,7 @@
         </ol>
       </div>
 
-      <h2 class="tool-h2">Learn it in five clips</h2>
+      <h2 class="tool-h2">Learn it in six clips</h2>
       <section class="tool-step">
         <video class="tool-clip" src="/assets/img/tools/landform-brush/raise.mp4" poster="/assets/img/tools/landform-brush/raise.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="Dragging across a slope raises a ridge; dragging with Shift digs a hollow beside it"></video>
         <h3>Raise and dig</h3>
@@ -102,19 +102,24 @@
         <p>With Level, press on the ground to pick its elevation and drag to spread it into a terrace. Smooth evens out humps and hollows.</p>
       </section>
       <section class="tool-step">
-        <video class="tool-clip" src="/assets/img/tools/landform-brush/wall.mp4" poster="/assets/img/tools/landform-brush/wall.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="A curve on the slope is clicked with Line, and brushing behind it grows a retaining wall"></video>
+        <video class="tool-clip" src="/assets/img/tools/landform-brush/wall.mp4" poster="/assets/img/tools/landform-brush/wall.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="A curve is drawn on the slope with a few clicks, and brushing behind it grows a retaining wall"></video>
         <h3>Draw a line, get a wall</h3>
-        <p>Draw a flat curve in the Top view with any Rhino curve tool. Choose Line, click the curve, and pile earth on one side: the wall grows as tall as the difference in height.</p>
+        <p>Choose Line and click the points of a curve right on the slope. Press Enter or double-click to end it. Then pile earth on one side: the wall grows as tall as the difference in height. A flat curve you drew earlier in Rhino works too: click it with Line.</p>
       </section>
       <section class="tool-step">
-        <video class="tool-clip" src="/assets/img/tools/landform-brush/shape.mp4" poster="/assets/img/tools/landform-brush/shape.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="The points on a wall are dragged: the top rises in one place, leans back in another and drops at one end"></video>
+        <video class="tool-clip" src="/assets/img/tools/landform-brush/shape.mp4" poster="/assets/img/tools/landform-brush/shape.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="The points on a wall are dragged: the top rises in one place, leans back in another and drops at one end, then the foot is pulled forward and the wall moves with it"></video>
         <h3>Shape the wall</h3>
-        <p>Click the wall and its points appear. Drag a point on the orange top up or down for its height, or back from the foot to lean the wall. The earth behind follows.</p>
+        <p>Click the wall and its points appear. Drag a point on the orange top up or down for its height, or back from the foot to lean the wall. Drag a teal point on the foot to move the wall itself. Click either line to add a point. The earth behind follows.</p>
       </section>
       <section class="tool-step">
-        <video class="tool-clip" src="/assets/img/tools/landform-brush/platform.mp4" poster="/assets/img/tools/landform-brush/platform.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="A closed curve becomes a platform, which is lifted, tilted and met with earth"></video>
-        <h3>Close the curve, get a platform</h3>
-        <p>A closed curve becomes a level platform. Drag its middle point to lift it and an end point to tilt it, then brush the ground around it.</p>
+        <video class="tool-clip" src="/assets/img/tools/landform-brush/straight.mp4" poster="/assets/img/tools/landform-brush/straight.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="A wall with two straight sides is drawn, its corner is raised, made smooth and sharp, pulled forward and rounded"></video>
+        <h3>Go straight, and turn a corner</h3>
+        <p>Choose Straight before you draw, and each click is a corner. The top has a point over every corner: raise it, then pick Sharp or Smooth for the way the top turns there. The Corner slider rounds the wall itself.</p>
+      </section>
+      <section class="tool-step">
+        <video class="tool-clip" src="/assets/img/tools/landform-brush/platform.mp4" poster="/assets/img/tools/landform-brush/platform.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="A curve drawn back to its first point becomes a platform, which is lifted, tilted and met with earth"></video>
+        <h3>Close the line, get a platform</h3>
+        <p>Click the first point again to close the line, and it becomes a level platform. Drag its middle point to lift it and an end point to tilt it, then brush the ground around it.</p>
       </section>
 
       <h2 class="tool-h2">Good to know</h2>

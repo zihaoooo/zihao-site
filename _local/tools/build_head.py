@@ -35,7 +35,7 @@ PAGES = {
     '/projects/cyborgbloom/': ('A cybernetic machine that challenges the boundary between ecology and technology: sensor data drives its rings of light.', P + 'CyborgBloom/hero.avif', .5),
     '/projects/sensing/': ('Physical computing, custom sensors and responsive prototypes that ask what a landscape does when it can register its own conditions.', P + 'Sensing/SeningDevices.avif', .5),
     '/tools/': ('Free tools by Zihao Zhang: Landform Brush for shaping ground in Rhino, and a map that finds where the next street tree would cool a New York block most.', 'assets/img/tools/landform-brush/hero.avif', .5),
-    '/tools/landform-brush/': ('A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in five short clips.', 'assets/img/tools/landform-brush/hero.avif', .5),
+    '/tools/landform-brush/': ('A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in six short clips.', 'assets/img/tools/landform-brush/hero.avif', .5),
     '/publications/': ('Books, articles and chapters by Zihao Zhang, including Cybernetics and the Constructed Environment (Routledge, 2025).', 'talks/cybernetics/slides/slide_01.webp', .5),
     '/teaching/': ('Courses by Zihao Zhang in the Graduate Program in Landscape Architecture, City College of New York.', ELUA, .5),
     '/talks/': ('Research talks by Zihao Zhang, each a full slide deck to read in the browser.', 'talks/bedac/img/s04_1.avif', .6),
