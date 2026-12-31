@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Landform Brush &mdash; Zihao Zhang</title>
   <!-- share: written by _local/tools/build_head.py -->
-  <meta name="description" content="A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in six short clips.">
+  <meta name="description" content="A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in seven short clips.">
   <link rel="canonical" href="https://zihaozhang.cc/tools/landform-brush/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zihao Zhang">
   <meta property="og:title" content="Landform Brush — Zihao Zhang">
-  <meta property="og:description" content="A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in six short clips.">
+  <meta property="og:description" content="A free brush for shaping landform in Rhino 8: live contours, retaining walls and platforms, taught in seven short clips.">
   <meta property="og:url" content="https://zihaozhang.cc/tools/landform-brush/">
   <meta property="og:image" content="https://zihaozhang.cc/assets/img/og/assets-img-tools-landform-brush-hero.jpg">
   <meta property="og:image:width" content="1200">
@@ -82,7 +82,7 @@
 
       <h2 class="tool-h2" id="install">Install</h2>
       <div class="tool-text">
-        <p>You need Rhino 8. The tool is made and tested on Windows. The Mac version is the same tool with the Mac door unlocked, untested and with no promise that it works. Its keyboard shortcuts are Windows only, so use the bar and the command line there.</p>
+        <p>You need Rhino 8. The tool is made and tested on Windows. The Mac version is still 0.6.0, without the slope tools. It is the same tool with the Mac door unlocked, untested and with no promise that it works. Its keyboard shortcuts are Windows only, so use the bar and the command line there.</p>
         <ol>
           <li>In Rhino, type <code>PackageManager</code> and press Enter.</li>
           <li>Search for <code>landform</code>, choose <strong>landform-brush</strong> and click <strong>Install</strong>.</li>
@@ -90,7 +90,7 @@
         </ol>
       </div>
 
-      <h2 class="tool-h2">Learn it in six clips</h2>
+      <h2 class="tool-h2">Learn it in seven clips</h2>
       <section class="tool-step">
         <video class="tool-clip" src="/assets/img/tools/landform-brush/raise.mp4" poster="/assets/img/tools/landform-brush/raise.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="Dragging across a slope raises a ridge; dragging with Shift digs a hollow beside it"></video>
         <h3>Raise and dig</h3>
@@ -121,6 +121,16 @@
         <h3>Close the line, get a platform</h3>
         <p>Click the first point again to close the line, and it becomes a level platform. Drag its middle point to lift it and an end point to tilt it, then brush the ground around it.</p>
       </section>
+      <section class="tool-step">
+        <video class="tool-clip" src="/assets/img/tools/landform-brush/slope.mp4" poster="/assets/img/tools/landform-brush/slope.avif" data-autoplay loop muted playsinline preload="none" width="1600" height="900" aria-label="Slope colors are switched on, a steep mound turns red, then a platform is drawn across the slope and 1:12 is typed beside it to make a ramp"></video>
+        <h3>See the slope, and set it</h3>
+        <p>Click Slope colors, or press 5, and the ground shows how steep it is. Red is steeper than loose soil holds, so it asks for planting, reinforcement or a wall. For a ramp, click a platform, then Slope beside it, and type 1:12 or 8.33. A minus sign turns the ramp around.</p>
+      </section>
+
+      <h2 class="tool-h2">New in 0.7.2</h2>
+      <div class="tool-text">
+        <p>Slope colors, and an exact slope or elevation for a platform. The tool also responds faster, above all with walls and new grounds. To update, type <code>PackageManager</code> in Rhino, open the installed packages, update landform-brush, and restart Rhino. Every version is described in the <a href="https://github.com/zihaoooo/landform-brush/releases">release notes</a>.</p>
+      </div>
 
       <h2 class="tool-h2">Good to know</h2>
       <div class="tool-text">
