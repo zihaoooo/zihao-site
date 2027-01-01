@@ -1,6 +1,6 @@
 """Build the site's seal images, in 朱砂, from the desktop wallpaper's small-seal glyphs.
 
-Glyphs and the 張子豪 seal layout come from ../workflows/wallpaper-maker (seal/ +
+Glyphs and the 張子豪 seal layout come from ../manager/tools/wallpaper-maker (seal/ +
 themes/yuanshan.py), so the site and the wallpaper share one source. Writes:
   favicon.ico                         16/32/48: 子 (篆书) on a plain 朱砂 block
   assets/icons/apple-touch-icon.png   180, the same 子 block, full bleed
@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter
 
 SITE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WM = os.path.normpath(os.path.join(SITE, "..", "workflows", "wallpaper-maker"))
+WM = os.path.normpath(os.path.join(SITE, "..", "manager", "tools", "wallpaper-maker"))
 sys.path[:0] = [WM, os.path.join(WM, "themes")]
 import yuanshan as Y                                      # noqa: E402
 RED = tuple(int(c) for c in Y.CINNABAR)
