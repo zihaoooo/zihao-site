@@ -84,6 +84,20 @@ body {
   text-align: right;
 }
 
+/* Social accounts, between the links and the seal; icons are symbols in assets/icons/social.svg */
+.site-nav-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+}
+.site-nav-social a {
+  display: block;
+  line-height: 0;
+  color: var(--gray-500);
+  transition: color 0.15s;
+}
+.site-nav-social a:hover { color: var(--gray-900); }
+
 /* 張子豪 seal closing the nav, as a 落款 at the end of a scroll; links home.
    Image built by _local/tools/build_favicon.py */
 .site-nav-seal {
@@ -347,6 +361,8 @@ body {
   .site-nav-sublinks,
   .site-nav-seal { display: none; }
   .site-nav-projects[open] + .site-nav-link { margin-top: 0; }
+  .site-nav-social { gap: 4px; margin: 8px 0 0 -11px; }
+  .site-nav-social a { padding: 11px; }   /* 40px touch target */
   .site-nav-link,
   .site-nav-projects summary { display: block; padding: 6px 0; }
 

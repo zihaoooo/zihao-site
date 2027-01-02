@@ -72,6 +72,7 @@ General rules are in `~/.claude/CLAUDE.md`. Here:
   description match.
 - A new kind of page gets its own top-level `/<section>/index.html` with site chrome and a nav
   link on every page.
+- assets/icons/social.svg — the social icons in the nav (YouTube, Instagram, GitHub), repeated on every page like the rest of the nav.
 - 404.html — the not-found page GitHub Pages serves for any missing URL.
 
 teaching/laar61400/ and talks/<topic>/ are authored here directly; this repo is the source of truth. laar61400's sources (lecture originals, video sources, YouTube text) live in `../landscape-courses/laar61400/`; shared course tools in `../landscape-courses/_tools/`.
